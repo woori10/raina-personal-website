@@ -1,8 +1,8 @@
 export const NavLinks = [
-  { name: "Home", href: "#home" },
+  { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
-  // { name : "Skills", href : "#"},
-  { name: "Experience", href: "#experience" },
+  { name: "Work", href: "#work" },
+  { name: "Organization", href: "#organization" },
   { name: "Projects", href: "#project" },
   { name: "Contact", href: "#contact" },
 ];

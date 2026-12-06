@@ -124,10 +124,18 @@ html {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
+  }
+
+  /* mencegah scrollbar horizontal (biasanya karena rounding/lebar 1px-ovrewrap) */
+  html,
+  body {
+    overflow-x: hidden;
   }
 }

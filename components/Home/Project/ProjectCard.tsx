@@ -18,7 +18,7 @@ const ProjectCard = ({
   githubUrl,
 }: Props) => {
   return (
-    <div className="group relative bg-white broder border-gray-300 dark:bg-gray-800 shadow-lg rounded-2xl overflow-hidden">
+    <div className="group relative bg-white border border-violet-100 dark:border-violet-950/60 dark:bg-slate-900 shadow-md rounded-2xl overflow-hidden hover:scale-105 transition-all">
       {/* image */}
       <div className="relative h-48 overflow-hidden">
         <Image
@@ -31,7 +31,7 @@ const ProjectCard = ({
       </div>
       {/* main content */}
       <div className="p-6">
-        <h3 className="text-lg text-black dark:text-white font-semibold mb-2  group-hover:text-blue-500 transition-colors">
+        <h3 className="text-lg text-gray-900 dark:text-white font-semibold mb-2">
           {title}
         </h3>
         <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
@@ -43,7 +43,7 @@ const ProjectCard = ({
             return (
               <span
                 key={tech}
-                className="text-xs px-3 py-1 rounded-full bg-indigo-600 text-white font-medium"
+                className="text-xs px-3 py-1 rounded-full bg-violet-600/80 text-white font-medium"
               >
                 {tech}
               </span>

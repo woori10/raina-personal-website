@@ -7,11 +7,12 @@ type Props = {
 const SectionHeading = ({ title_1, title_2, description }: Props) => {
   return (
     <div className="text-center mb-14">
-      <h2 className="text-3xl md:text-4xl font-bold mb-4">
-        {title_1}{" "}
-        <span className="text-blue-500 dark:text-white">{title_2}</span>
+      <h2 className="text-violet-950 dark:text-white text-3xl md:text-4xl font-bold mb-4">
+        {title_1} {title_2}
       </h2>
-      <p className="text-muted-foreground max-w-2xl mx-auto">{description}</p>
+      <p className="text-violet-950 dark:text-gray-100 max-w-2xl mx-auto">
+        {description}
+      </p>
     </div>
   );
 };

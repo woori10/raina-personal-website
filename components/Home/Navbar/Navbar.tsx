@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 const Navbar = () => {
   const [navBg, setNavBg] = useState(false);
   const [showNav, setShowNav] = useState(false);
+  const [activeLink, setActiveLink] = useState("#hero");
 
   useEffect(() => {
     const handler = () => {
@@ -27,55 +28,89 @@ const Navbar = () => {
   return (
     <div
       className={`
-fixed top-6 left-1/2 -translate-x-1/2
-w-[92%] lg:w-[85%]
-z-50
-rounded-[2rem]
-border border-gray-300 dark:border-gray-700
-transition-all duration-300
-overflow-hidden
+      fixed top-6 left-1/2 -translate-x-1/2
+      w-[92%] lg:w-[85%]
+      z-50
+      rounded-[2rem]
+      border border-zinc-300 dark:border-zinc-800
+      transition-all duration-300
+      overflow-hidden
 
-${
-  navBg
-    ? "bg-white/80 dark:bg-gray-900/70 shadow-xl"
-    : "bg-white/50 dark:bg-gray-900/40"
-}
+      ${
+        navBg
+          ? "bg-white/80 dark:bg-zinc-950/80 shadow-xl backdrop-blur-md"
+          : "bg-white/40 dark:bg-zinc-950/40 backdrop-blur-md"
+      }
 
-${showNav ? "max-lg:h-[420px] h-[10vh]" : "h-[10vh]"}
-`}
+      ${showNav ? "max-lg:h-[420px]" : "h-[10vh]"}
+      `}
     >
       {/* TOP NAV */}
       <div className="flex items-center justify-between h-[10vh] px-6">
-        {/* Left */}
-        <ThemeToogle />
+        {/* LEFT - Identity */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/image_2.jpg"
+              alt="Raina"
+              className="w-10 h-10 rounded-full object-cover border border-zinc-300 dark:border-zinc-700"
+            />
 
-        {/* Desktop Nav */}
+            <div className="leading-tight">
+              <h1 className="text-sm font-bold text-zinc-900 dark:text-white">
+                Raina Disa Wibowo
+              </h1>
+              <p className="text-xs font-light text-zinc-600 dark:text-zinc-300">
+                Software Engineering Student
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* CENTER - Desktop Nav */}
         <div className="hidden lg:flex items-center space-x-10">
           {NavLinks.map((link, index) => (
             <Link
               key={index}
               href={link.href}
-              className="
-              text-black dark:text-white
+              onClick={() => setActiveLink(link.href)}
+              className={`
+              relative
+              text-gray-800 dark:text-white
               font-semibold
               transition-all duration-300
-              hover:text-blue-400 dark:hover:text-blue-300
-              hover:scale-105
-              "
+
+              after:content-['']
+              after:absolute
+              after:left-0
+              after:-bottom-1
+              after:h-[2px]
+              after:bg-violet-600
+              dark:after:bg-violet-400
+              after:transition-all
+              after:duration-300
+
+              ${activeLink === link.href ? "after:w-full" : "after:w-0"}
+              `}
             >
               {link.name}
             </Link>
           ))}
         </div>
 
-        {/* Mobile Burger */}
-        <button onClick={() => setShowNav(!showNav)} className="lg:hidden">
-          {showNav ? (
-            <X className="w-6 h-6 text-black dark:text-white" />
-          ) : (
-            <Menu className="w-6 h-6 text-black dark:text-white" />
-          )}
-        </button>
+        {/* RIGHT */}
+        <div className="flex items-center gap-4">
+          {/* Mobile Burger */}
+          <button onClick={() => setShowNav(!showNav)} className="lg:hidden">
+            {showNav ? (
+              <X className="w-6 h-6 text-gray-800 dark:text-white" />
+            ) : (
+              <Menu className="w-6 h-6 text-gray-800 dark:text-white" />
+            )}
+          </button>
+          {/* Theme Toggle */}
+          <ThemeToogle />
+        </div>
       </div>
 
       {/* MOBILE MENU */}
@@ -85,6 +120,7 @@ ${showNav ? "max-lg:h-[420px] h-[10vh]" : "h-[10vh]"}
         flex flex-col items-center justify-center
         gap-8
         transition-all duration-300
+
         ${
           showNav
             ? "opacity-100 translate-y-0"
@@ -96,14 +132,29 @@ ${showNav ? "max-lg:h-[420px] h-[10vh]" : "h-[10vh]"}
           <Link
             key={index}
             href={link.href}
-            onClick={() => setShowNav(false)}
-            className="
+            onClick={() => {
+              setActiveLink(link.href);
+              setShowNav(false);
+            }}
+            className={`
+            relative
             text-lg
             font-medium
-            text-black dark:text-white
-            hover:text-blue-400
+            text-gray-800 dark:text-white
             transition-all duration-300
-            "
+
+            after:content-['']
+            after:absolute
+            after:left-0
+            after:-bottom-1
+            after:h-[2px]
+            after:bg-violet-600
+            dark:after:bg-violet-400
+            after:transition-all
+            after:duration-300
+
+            ${activeLink === link.href ? "after:w-full" : "after:w-0"}
+            `}
           >
             {link.name}
           </Link>
