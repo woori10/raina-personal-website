@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa6";
 
@@ -8,6 +9,8 @@ type Props = {
   description: string;
   techStack: string[];
   githubUrl?: string;
+  liveUrl?: string;
+  onSelect?: () => void;
 };
 
 const ProjectCard = ({
@@ -16,9 +19,14 @@ const ProjectCard = ({
   description,
   techStack,
   githubUrl,
+  liveUrl,
+  onSelect,
 }: Props) => {
   return (
-    <div className="group relative bg-white border border-violet-100 dark:border-violet-950/60 dark:bg-slate-900 shadow-md rounded-2xl overflow-hidden hover:scale-105 transition-all">
+    <div
+      onClick={onSelect}
+      className="group relative cursor-pointer bg-white border border-violet-100 dark:border-violet-950/60 dark:bg-slate-900 shadow-md rounded-2xl overflow-hidden hover:scale-105 transition-all"
+    >
       {/* image */}
       <div className="relative h-48 overflow-hidden">
         <Image
@@ -51,12 +59,25 @@ const ProjectCard = ({
           })}
         </div>
         {/* buttons */}
-        <div className="flex gap-3">
-          {githubUrl && (
+        <div className="flex gap-3" onClick={(e) => e.stopPropagation()}>
+          {liveUrl && (
             <Button asChild size={"sm"} className="flex-1 py-4 rounded-lg">
-              <a href={githubUrl} target="_blank" rel="noonpener noreferrer">
+              <a href={liveUrl} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="w-4 h-4 mr-2" />
+                Live Demo
+              </a>
+            </Button>
+          )}
+          {githubUrl && (
+            <Button
+              asChild
+              size={"sm"}
+              variant={liveUrl ? "outline" : "default"}
+              className="flex-1 py-4 rounded-lg"
+            >
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer">
                 <FaGithub className="w-4 h-4 mr-2" />
-                Github Link
+                GitHub
               </a>
             </Button>
           )}

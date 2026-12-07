@@ -46,7 +46,7 @@ const ExperienceModal = ({
       {/* MODAL CONTENT */}
       <div className="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-slate-900 border border-violet-200/50 dark:border-violet-900/50 shadow-2xl overflow-hidden">
         {/* CLOSE BUTTON */}
-        <button onClick={onClose} className="absolute top-5 right-5 z-20 text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors">
+        <button onClick={onClose} className="absolute top-5 right-5 z-20 text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer">
           <X className="w-6 h-6" />
         </button>
 

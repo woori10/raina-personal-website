@@ -80,7 +80,7 @@ export type ExperienceItem = {
 export const workExperiences: ExperienceItem[] = [
   {
     type: "work",
-    title: "Web Developer Intern",
+    title: "Full-Stack Developer Intern",
     organization: "BRMP Agroklimat (Kementerian Pertanian)",
     period: "July - Desember 2026",
     description:
@@ -105,8 +105,8 @@ export const organizationExperiences: ExperienceItem[] = [
     organization: "Himavo Micro IT 2024/2025",
     period: "Nov 2024 - Nov 2025",
     description:
-      "Leading development of enterprise SaaS products. Mentoring junior developers and implementing best practices.",
-    images: ["/experiences/"],
+      "Managed finances for a student association representing three study programs within the Vocational School:  Digital Communication Media, Computer Engineering Technology, and Software Engineering Technology.",
+    images: ["/experiences/bendahara_umum.png"],
   },
   {
     type: "organization",
@@ -114,19 +114,9 @@ export const organizationExperiences: ExperienceItem[] = [
     organization: "Pemilihan Raya Himavo Micro IT 2024/2025",
     period: "Agustus - Oktober 2024",
     description:
-      "Specialized in distributed systems and machine learning. Thesis on scalable microservices architecture.",
+      "Led end-to-end execution of the annual organizational election of the Chairman and Vice Chairman.",
     technologies: ["Research", "AI/ML", "Distributed Systems"],
-    images: ["/experiences/"],
-  },
-  {
-    type: "organization",
-    title: "Volunteer Staff Event Division",
-    organization: "POMN Himavo Micro IT 2024",
-    period: "Juli - November 2024",
-    description:
-      "Developed client websites and e-commerce platforms. Gained experience in agile methodologies.",
-    technologies: ["JavaScript", "PHP", "MySQL", "WordPress"],
-    images: ["/experiences/"],
+    images: ["/experiences/ketua_divisi_acara.jpg"],
   },
   {
     type: "organization",
@@ -134,19 +124,22 @@ export const organizationExperiences: ExperienceItem[] = [
     organization: "IT Festival 2024",
     period: "April - September 2024",
     description:
-      "Strong foundation in algorithms, data structures, and software engineering principles.",
+      "Led documentation for a hackathon event organized by Himavo Micro IT.",
     technologies: ["Computer Science", "Mathematics", "Problem Solving"],
-    images: ["/experiences/"],
+    images: ["/experiences/ketua_divisi_dokumentasi-1.png"],
   },
   {
     type: "organization",
-    title: "Event Division Staff",
-    organization: "PENDIKAR 2024",
-    period: "April - Juni 2024",
+    title: "Volunteer Staff Event Division",
+    organization: "POMN Himavo Micro IT 2024",
+    period: "Juli - November 2024",
     description:
-      "Strong foundation in algorithms, data structures, and software engineering principles.",
-    technologies: ["Computer Science", "Mathematics", "Problem Solving"],
-    images: ["/experiences/"],
+      "Contributed to POMN 2024 (Program Ormawa Membangun Negeri), a community service program conducted in Leuwiliang Village, Bogor Regency.",
+    technologies: ["JavaScript", "PHP", "MySQL", "WordPress"],
+    images: [
+      "/experiences/volunteer_pomn-1.png",
+      "/experiences/volunteer_pomn-2.png",
+    ],
   },
 ];
 
@@ -162,19 +155,29 @@ export const footerSocialLinks = [
   { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
 ];
 
-export const projects = [
+export type ProjectItem = {
+  title: string;
+  description: string;
+  image: string;
+  techStack: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+};
+
+export const projects: ProjectItem[] = [
   {
     title: "Portal Layanan Agroklimat",
     description:
-      "Collaborative project management tool with real-time updates, Kanban boards, and team analytics.",
+      "A full-stack web development internship focused on building and maintaining an integrated public service portal to digitalize agroclimate service requests, verification workflows, and state-revenue (e-billing) tracking.",
     image: "/images/project_3.png",
     techStack: ["Next.Js", "TypeScript", "Tailwind", "MySQL"],
     githubUrl: "https://github.com/AbabilPusano/kircompro",
+    liveUrl: "https://layanan.agroklimat.id/",
   },
   {
     title: "Tools Management App",
     description:
-      "Collaborative project management tool with real-time updates, Kanban boards, and team analytics.",
+      "A web development project focused on building an equipment and tools management system to streamline inventory tracking, availability monitoring, and organized record keeping.",
     image: "/images/project_2.jpeg",
     techStack: ["React", "JavaSCript", "Tailwind", "phpMyAdmin"],
     githubUrl: "https://github.com/woori10/project-simipanar",
@@ -182,23 +185,25 @@ export const projects = [
   {
     title: "Task Management App",
     description:
-      "Collaborative project management tool with real-time updates, Kanban boards, and team analytics.",
+      "A responsive web development project built with Next.js and Supabase, focused on managing class schedules and college assignments through clean CRUD functionality for daily academic tracking.",
     image: "/images/project_3.jpeg",
     techStack: ["Next.Js", "TypeScript", "Tailwind", "Supabase"],
     githubUrl: "https://github.com/woori10/jadwal-tugas-smst6",
+    liveUrl: "https://jadwal-tugas-smst6.vercel.app/dashboard",
   },
   {
     title: "PINTAR (Peminjaman Ruangan)",
     description:
-      "Collaborative project management tool with real-time updates, Kanban boards, and team analytics.",
+      "A web-based room reservation application built with Google Apps Script, focused on monitoring real-time room availability and streamlining borrowing workflows with user-specific conditional booking rules.",
     image: "/images/project_7.png",
-    techStack: ["Next.Js", "TypeScript", "Tailwind",],
+    techStack: ["Google Apps Script", "HTML, CSS, JS"],
     githubUrl: "https://github.com/woori10/website-viskom",
+    liveUrl: "https://script.google.com/a/macros/apps.ipb.ac.id/s/AKfycbwTvcbRKPxAu3p8UUfxJRr-iNCKOS7rgn7lSbgeJh3AQh4uJvygmUcoE4M9bbaaHmrRUA/exec",
   },
   {
     title: "Web KIR SMAN 10 Kota Bogor",
     description:
-      "Collaborative project management tool with real-time updates, Kanban boards, and team analytics.",
+      "A profile website built with Next.js, TypeScript, and Tailwind CSS, focused on presenting the organizational profile, activities, and initiatives of the KIR (Youth Scientific Research) club at SMAN 10 Kota Bogor.",
     image: "/images/project_6.jpeg",
     techStack: ["Next.Js", "TypeScript", "Tailwind"],
     githubUrl: "https://github.com/AbabilPusano/kircompro",
@@ -206,10 +211,11 @@ export const projects = [
   {
     title: "KataHira Learn",
     description:
-      "Collaborative project management tool with real-time updates, Kanban boards, and team analytics.",
+      "A responsive Next.js web application for learning Japanese, featuring an integrated dictionary and study tools alongside interactive air-writing practice with instant result verification.",
     image: "/images/project_5.jpeg",
     techStack: ["Next.Js", "TypeScript", "Tailwind"],
     githubUrl: "https://github.com/woori10/website-viskom",
+    liveUrl: "https://katahira-learn.vercel.app/",
   },
 ];
 
