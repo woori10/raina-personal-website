@@ -21,7 +21,7 @@ const Hero = () => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-blue-200/60 dark:border-blue-900/60 text-sm text-gray-700 dark:text-gray-200 mb-8 shadow-sm"
             >
               <span className="w-2 h-2 rounded-full bg-green-500"></span>
-              Available for Internship 2026
+              Available for Internship 2027
             </span>
           </div>
           {/* title */}
@@ -73,8 +73,11 @@ const Hero = () => {
               asChild
               className="w-fit mx-auto sm:mx-0 bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-500 dark:hover:bg-blue-600 dark:text-white font-medium shadow-md cursor-pointer transition-all"
             >
-              <a href="#_">
-                <Download className="w-5 h-5 mr-2" />
+              <a
+                href="/cv/CV_Raina.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><Download className="w-5 h-5 mr-2" />
                 Download CV
               </a>
             </Button>
