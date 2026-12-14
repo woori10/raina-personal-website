@@ -5,7 +5,7 @@ import Image from "next/image";
 const About = () => {
   return (
     <section id="about">
-      <div className="py-28 px-4 md:px-16 bg-linear-to-b from-violet-50 via-violet-100 to-violet-200 dark:bg-linear-to-b dark:from-slate-950 dark:via-violet-950 dark:to-slate-900">
+      <div className="py-28 px-4 md:px-16 bg-linear-to-b from-blue-50 via-blue-100 to-blue-200 dark:bg-linear-to-b dark:from-slate-950 dark:via-blue-950 dark:to-slate-900">
         {/* section heading */}
         <SectionHeading
           title_1="About"
@@ -28,7 +28,7 @@ const About = () => {
                 height={400}
                 className="
                 h-full w-full object-cover
-                border border-violet-200 dark:border-violet-900/60
+                border border-blue-200 dark:border-blue-900/60
                 shadow-xl
                 rounded-full
                 "
@@ -42,11 +42,11 @@ const About = () => {
             data-aos-anchor-placement="top-center"
             className="space-y-6"
           >
-            <h3 className="text-xl text-violet-950 dark:text-white font-bold text-center md:text-left">
+            <h3 className="text-xl text-blue-950 dark:text-white font-bold text-center md:text-left">
               A seventh-semester Software Engineering Technology student at IPB
               University
             </h3>
-            <p className="text-violet-950 dark:dark:text-gray-100 leading-relaxed text-justify">
+            <p className="text-blue-950 dark:text-gray-100 leading-relaxed text-justify">
               Software Engineering Technology student who experienced in{" "}
               <span className="font-bold">developing web projects </span> from{" "}
               <span className="font-bold">user requirement analysis</span> to{" "}
@@ -54,7 +54,7 @@ const About = () => {
               <span className="font-bold">responsive user interfaces</span>{" "}
               using modern web technologies.
             </p>
-            <p className="text-violet-950 dark:dark:text-gray-100 leading-relaxed text-justify">
+            <p className="text-blue-950 dark:text-gray-100 leading-relaxed text-justify">
               Actively involved in organizations and committees, demonstrating
               strong leadership, communication, and teamwork skills
             </p>
@@ -66,10 +66,10 @@ const About = () => {
                     key={item.text}
                     className="flex items-center gap-3 text-sm"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-violet-200/60 dark:border-violet-900/50 flex items-center justify-center shadow-sm">
-                      <item.icon className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+                    <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-blue-200/60 dark:border-blue-900/50 flex items-center justify-center shadow-sm">
+                      <item.icon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
-                    <span className="text-violet-950 dark:text-white">
+                    <span className="text-blue-950 dark:text-white">
                       {item.text}
                     </span>
                   </div>

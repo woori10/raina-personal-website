@@ -105,7 +105,6 @@ export const workExperiences: ExperienceItem[] = [
       "Guided 60 students in operating Microsoft Project and mentored teams in preparing SRS, SDD, and STD documents.",
       "Supported assignment reviews, course coordination, and academic administration across both courses.",
     ],
-    images: ["/experiences/"],
   },
 ];
 

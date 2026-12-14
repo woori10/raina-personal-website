@@ -13,7 +13,7 @@ const WorkExperience = () => {
 
   return (
     <section id="work">
-      <div className="py-28 px-4 md:px-16 bg-linear-to-t from-violet-50 via-violet-100 to-violet-200 dark:bg-linear-to-t dark:from-slate-950 dark:via-violet-950 dark:to-slate-900">
+      <div className="py-28 px-4 md:px-16 bg-linear-to-t from-blue-50 via-blue-100 to-blue-200 dark:bg-linear-to-t dark:from-slate-950 dark:via-blue-950 dark:to-slate-900">
         <SectionHeading
           title_1="Work"
           title_2="Experience"
@@ -22,7 +22,7 @@ const WorkExperience = () => {
 
         <div className="relative px-6 max-w-4xl mx-auto">
           {/* timeline line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-violet-300 dark:bg-violet-800 md:-translate-x-1/2"></div>
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-blue-300 dark:bg-blue-800 md:-translate-x-1/2"></div>
 
           {/* EXPERIENCE CARD */}
           {workExperiences.map((item, index) => {
@@ -36,8 +36,8 @@ const WorkExperience = () => {
                   }`}
               >
                 {/* timeline node */}
-                <div className="absolute left-4 md:left-1/2 w-8 h-8 -translate-x-1/2 rounded-full bg-white dark:bg-slate-900 border border-violet-400 dark:border-violet-600 flex justify-center items-center z-10 shadow-sm">
-                  <Briefcase className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+                <div className="absolute left-4 md:left-1/2 w-8 h-8 -translate-x-1/2 rounded-full bg-white dark:bg-slate-900 border border-blue-400 dark:border-blue-600 flex justify-center items-center z-10 shadow-sm">
+                  <Briefcase className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </div>
 
                 {/* content */}
@@ -47,17 +47,17 @@ const WorkExperience = () => {
                       setSelectedExperience(item);
                       setCurrentImage(0);
                     }}
-                    className="cursor-pointer bg-white dark:bg-slate-900 border border-violet-100 dark:border-violet-950/60 shadow-md rounded-xl p-6 hover:scale-105 transition-all duration-300"
+                    className="cursor-pointer bg-white dark:bg-slate-900 border border-blue-100 dark:border-blue-950/60 shadow-md rounded-xl p-6 hover:scale-105 transition-all duration-300"
                   >
                     <div className="flex items-center gap-2 text-xs mb-4">
-                      <span className="px-3 py-1 rounded-full bg-violet-950 text-white dark:bg-violet-500/80 font-medium">
+                      <span className="px-3 py-1 rounded-full bg-blue-950 text-white dark:bg-blue-500/80 font-medium">
                         {item.period}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-semibold mb-3 text-violet-950 dark:text-white">{item.title}</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-blue-950 dark:text-white">{item.title}</h3>
 
-                    <p className="text-violet-950 dark:text-violet-400 text-sm font-light mb-3">
+                    <p className="text-blue-950 dark:text-blue-400 text-sm font-light mb-3">
                       {item.organization}
                     </p>
 

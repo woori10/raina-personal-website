@@ -33,7 +33,7 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex flex-col w-full max-w-xl lg:max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-violet-200/50 dark:border-violet-900/50 shadow-2xl"
+        className="relative flex flex-col w-full max-w-xl lg:max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-blue-200/50 dark:border-blue-900/50 shadow-2xl"
       >
         <button
           onClick={onClose}
@@ -44,7 +44,7 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
         </button>
 
         {/* TOP - IMAGE */}
-        <div className="relative w-full aspect-video shrink-0 bg-violet-100/50 dark:bg-slate-800">
+        <div className="relative w-full aspect-video shrink-0 bg-blue-100/50 dark:bg-slate-800">
           <Image
             src={project.image}
             alt={project.title}
@@ -59,7 +59,7 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             {project.title}
           </h2>
 
-          <p className="text-sm sm:text-base leading-relaxed text-violet-950 dark:text-gray-200 whitespace-pre-line mb-6">
+          <p className="text-sm sm:text-base leading-relaxed text-blue-950 dark:text-gray-200 whitespace-pre-line mb-6">
             {project.description}
           </p>
 
@@ -68,7 +68,7 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="text-xs px-3 py-1 rounded-full bg-violet-600/80 text-white font-medium"
+                className="text-xs px-3 py-1 rounded-full bg-blue-600/80 text-white font-medium"
               >
                 {tech}
               </span>
@@ -79,7 +79,11 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
           {(project.liveUrl || project.githubUrl) && (
             <div className="flex gap-3">
               {project.liveUrl && (
-                <Button asChild size="sm" className="flex-1 py-4 rounded-lg">
+                <Button
+                  asChild
+                  size="sm"
+                  className="flex-1 py-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-500 dark:hover:bg-blue-600 dark:text-white"
+                >
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -95,7 +99,11 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   asChild
                   size="sm"
                   variant={project.liveUrl ? "outline" : "default"}
-                  className="flex-1 py-4 rounded-lg"
+                  className={`flex-1 py-4 rounded-lg ${
+                    project.liveUrl
+                      ? "border-blue-200 text-blue-950 hover:bg-blue-50 dark:border-blue-800 dark:text-white dark:hover:bg-blue-950/60"
+                      : "bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-500 dark:hover:bg-blue-600 dark:text-white"
+                  }`}
                 >
                   <a
                     href={project.githubUrl}

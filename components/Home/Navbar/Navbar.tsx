@@ -32,13 +32,13 @@ const Navbar = () => {
       w-[92%] lg:w-[85%]
       z-50
       rounded-[2rem]
-      border border-zinc-300 dark:border-zinc-800
+      border border-blue-200/70 dark:border-blue-900/60
       transition-all duration-300
       overflow-hidden
 
       ${navBg
-          ? "bg-white/80 dark:bg-zinc-950/80 shadow-xl backdrop-blur-md"
-          : "bg-white/40 dark:bg-zinc-950/40 backdrop-blur-md"
+          ? "bg-white/80 dark:bg-slate-950/80 shadow-xl backdrop-blur-md"
+          : "bg-white/40 dark:bg-slate-950/40 backdrop-blur-md"
         }
 
       ${showNav ? "max-lg:h-[420px]" : "h-16 lg:h-[72px]"}
@@ -84,8 +84,8 @@ const Navbar = () => {
               after:left-0
               after:-bottom-1
               after:h-[2px]
-              after:bg-violet-600
-              dark:after:bg-violet-400
+              after:bg-blue-600
+              dark:after:bg-blue-400
               after:transition-all
               after:duration-300
 
@@ -146,8 +146,8 @@ const Navbar = () => {
             after:left-0
             after:-bottom-1
             after:h-[2px]
-            after:bg-violet-600
-            dark:after:bg-violet-400
+            after:bg-blue-600
+            dark:after:bg-blue-400
             after:transition-all
             after:duration-300
 

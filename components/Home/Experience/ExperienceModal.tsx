@@ -44,7 +44,7 @@ const ExperienceModal = ({
   return (
     <div className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
       {/* MODAL CONTENT */}
-      <div className="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-slate-900 border border-violet-200/50 dark:border-violet-900/50 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-slate-900 border border-blue-200/50 dark:border-blue-900/50 shadow-2xl overflow-hidden">
         {/* CLOSE BUTTON */}
         <button onClick={onClose} className="absolute top-5 right-5 z-20 text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer">
           <X className="w-6 h-6" />
@@ -52,7 +52,7 @@ const ExperienceModal = ({
 
         <div className="grid lg:grid-cols-2">
           {/* LEFT SIDE - IMAGE */}
-          <div className="relative h-[300px] lg:h-full bg-violet-100/50 dark:bg-slate-800">
+          <div className="relative h-[300px] lg:h-full bg-blue-100/50 dark:bg-slate-800">
             <Image
               src={imageSrc}
               alt={experience.title}
@@ -65,14 +65,14 @@ const ExperienceModal = ({
               <>
                 <button
                   onClick={prevImage}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-violet-200 dark:border-violet-800 hover:scale-105 transition-all"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-blue-200 dark:border-blue-800 hover:scale-105 transition-all"
                 >
                   <ChevronLeft className="w-5 h-5 text-gray-800 dark:text-gray-200" />
                 </button>
 
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-violet-200 dark:border-violet-800 hover:scale-105 transition-all"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-blue-200 dark:border-blue-800 hover:scale-105 transition-all"
                 >
                   <ChevronRight className="w-5 h-5 text-gray-800 dark:text-gray-200" />
                 </button>
@@ -82,7 +82,7 @@ const ExperienceModal = ({
 
           {/* RIGHT SIDE - CONTENT */}
           <div className="p-8 flex flex-col justify-center">
-            <span className="w-fit px-3 py-1 rounded-full text-xs bg-slate-700 text-white dark:bg-violet-500/80 font-medium mb-4">
+            <span className="w-fit px-3 py-1 rounded-full text-xs bg-blue-950 text-white dark:bg-blue-500/80 font-medium mb-4">
               {experience.period}
             </span>
 
@@ -92,7 +92,7 @@ const ExperienceModal = ({
               {experience.organization}
             </p>
 
-            <p className="leading-relaxed text-justify text-violet-950 dark:text-white">
+            <p className="leading-relaxed text-justify text-blue-950 dark:text-white">
               {experience.description}
             </p>
 

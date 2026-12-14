@@ -28,7 +28,7 @@ const ScrollToTop = () => {
     <div className="fixed bottom-4 animate-pulse right-4">
       {isVisible && (
         <button
-          className="bg-violet-600 hover:bg-violet-700 text-white shadow-xl cursor-pointer rounded-full w-12 h-12 flex items-center justify-center focus:outline-none hover:scale-110 transition-all"
+          className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white shadow-xl cursor-pointer rounded-full w-12 h-12 flex items-center justify-center focus:outline-none hover:scale-110 transition-all"
           onClick={scrollToTop}
         >
           <ArrowUp className="w-5 h-5" />

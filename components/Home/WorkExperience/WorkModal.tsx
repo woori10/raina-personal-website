@@ -31,25 +31,22 @@ const WorkModal = ({
 
   if (!experience) return null;
 
-  const images = experience.images ?? [];
-  const hasImages =
-    images.length > 0 &&
-    images[0] !== "/experiences/" &&
-    !images[0].endsWith("/");
+  const validImages = (experience.images ?? []).filter(
+    (img) => Boolean(img) && img !== "/experiences/" && !img.endsWith("/"),
+  );
+  const hasImages = validImages.length > 0;
 
   const nextImage = () => {
-    if (images.length <= 1) return;
-    setCurrentImage((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    if (validImages.length <= 1) return;
+    setCurrentImage((prev) => (prev === validImages.length - 1 ? 0 : prev + 1));
   };
 
   const prevImage = () => {
-    if (images.length <= 1) return;
-    setCurrentImage((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    if (validImages.length <= 1) return;
+    setCurrentImage((prev) => (prev === 0 ? validImages.length - 1 : prev - 1));
   };
 
-  const imageSrc = hasImages
-    ? images[currentImage] || "/images/image.png"
-    : "/images/image.png";
+  const imageSrc = validImages[currentImage] || validImages[0];
 
   return (
     <div
@@ -58,7 +55,9 @@ const WorkModal = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-violet-200/50 dark:border-violet-900/50 shadow-2xl"
+        className={`relative w-full ${
+          hasImages ? "max-w-4xl" : "max-w-2xl"
+        } max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-blue-200/50 dark:border-blue-900/50 shadow-2xl`}
       >
         <button
           onClick={onClose}
@@ -68,40 +67,42 @@ const WorkModal = ({
           <X className="w-5 h-5" />
         </button>
 
-        <div className="grid lg:grid-cols-2">
-          {/* LEFT SIDE - IMAGE */}
-          <div className="relative h-[280px] lg:h-full min-h-[320px] bg-violet-100/50 dark:bg-slate-800">
-            <Image
-              src={imageSrc}
-              alt={experience.title}
-              fill
-              className="object-cover"
-            />
+        <div className={hasImages ? "grid lg:grid-cols-2" : ""}>
+          {/* LEFT SIDE - IMAGE (only shown when valid images exist) */}
+          {hasImages && imageSrc && (
+            <div className="relative h-[280px] lg:h-full min-h-[320px] bg-blue-100/50 dark:bg-slate-800">
+              <Image
+                src={imageSrc}
+                alt={experience.title}
+                fill
+                className="object-cover"
+              />
 
-            {hasImages && images.length > 1 && (
-              <>
-                <button
-                  onClick={prevImage}
-                  aria-label="Previous image"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-violet-200 dark:border-violet-800 hover:scale-105 transition-all"
-                >
-                  <ChevronLeft className="w-5 h-5 text-gray-800 dark:text-gray-200" />
-                </button>
+              {validImages.length > 1 && (
+                <>
+                  <button
+                    onClick={prevImage}
+                    aria-label="Previous image"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-blue-200 dark:border-blue-800 hover:scale-105 transition-all"
+                  >
+                    <ChevronLeft className="w-5 h-5 text-gray-800 dark:text-gray-200" />
+                  </button>
 
-                <button
-                  onClick={nextImage}
-                  aria-label="Next image"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-violet-200 dark:border-violet-800 hover:scale-105 transition-all"
-                >
-                  <ChevronRight className="w-5 h-5 text-gray-800 dark:text-gray-200" />
-                </button>
-              </>
-            )}
-          </div>
+                  <button
+                    onClick={nextImage}
+                    aria-label="Next image"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 dark:bg-slate-800/80 p-2 rounded-full border border-blue-200 dark:border-blue-800 hover:scale-105 transition-all"
+                  >
+                    <ChevronRight className="w-5 h-5 text-gray-800 dark:text-gray-200" />
+                  </button>
+                </>
+              )}
+            </div>
+          )}
 
           {/* RIGHT SIDE - CONTENT */}
           <div className="p-8 flex flex-col justify-center">
-            <span className="w-fit px-3 py-1 rounded-full text-xs bg-violet-950 text-white dark:bg-violet-500/80 font-medium mb-4">
+            <span className="w-fit px-3 py-1 rounded-full text-xs bg-blue-950 text-white dark:bg-blue-500/80 font-medium mb-4">
               {experience.period}
             </span>
 
@@ -109,17 +110,17 @@ const WorkModal = ({
               {experience.title}
             </h2>
 
-            <p className="text-sm text-violet-950 dark:text-violet-400 font-medium mb-4">
+            <p className="text-sm text-blue-950 dark:text-blue-400 font-medium mb-4">
               {experience.organization}
             </p>
 
-            <p className="text-sm lg:text-base leading-relaxed text-violet-950 dark:text-gray-200 whitespace-pre-line">
+            <p className="text-sm lg:text-base leading-relaxed text-blue-950 dark:text-gray-200 whitespace-pre-line">
               {experience.description}
             </p>
 
             {experience.list && experience.list.length > 0 && (
-              <div className="mt-5 pt-4 border-t border-violet-100 dark:border-violet-900/50">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-400 mb-3">
+              <div className="mt-5 pt-4 border-t border-blue-100 dark:border-blue-900/50">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-3">
                   Key Highlights
                 </h3>
                 <ul className="space-y-2.5">
@@ -128,7 +129,7 @@ const WorkModal = ({
                       key={idx}
                       className="flex items-start gap-2.5 text-sm leading-relaxed text-gray-700 dark:text-gray-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -141,7 +142,7 @@ const WorkModal = ({
                 {experience.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs px-3 py-1 rounded-full bg-violet-600/80 text-white font-medium"
+                    className="text-xs px-3 py-1 rounded-full bg-blue-600/80 text-white font-medium"
                   >
                     {tech}
                   </span>

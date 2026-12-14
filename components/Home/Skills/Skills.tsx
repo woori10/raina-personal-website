@@ -4,7 +4,7 @@ import SkillCard from "./SkillCard";
 
 const Skills = () => {
   return (
-    <div className="py-28 px-4 md:px-16 bg-linear-to-t from-violet-50 via-violet-100 to-violet-200 dark:bg-linear-to-t dark:from-slate-950 dark:via-violet-950 dark:to-slate-900">
+    <div className="py-28 px-4 md:px-16 bg-linear-to-t from-blue-50 via-blue-100 to-blue-200 dark:bg-linear-to-t dark:from-slate-950 dark:via-blue-950 dark:to-slate-900">
       <SectionHeading
         title_1="Technical"
         title_2="Skills"
@@ -15,7 +15,7 @@ const Skills = () => {
           return (
             <div key={category.title}>
               <h3 className="text-xl font-semibold mb-6 flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-violet-600"></span>
+                <span className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                 {category.title}
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">

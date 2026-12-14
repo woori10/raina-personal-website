@@ -25,7 +25,7 @@ const ProjectCard = ({
   return (
     <div
       onClick={onSelect}
-      className="group relative cursor-pointer bg-white border border-violet-100 dark:border-violet-950/60 dark:bg-slate-900 shadow-md rounded-2xl overflow-hidden hover:scale-105 transition-all"
+      className="group relative cursor-pointer bg-white border border-blue-100 dark:border-blue-950/60 dark:bg-slate-900 shadow-md rounded-2xl overflow-hidden hover:scale-105 transition-all"
     >
       {/* image */}
       <div className="relative h-48 overflow-hidden">
@@ -51,7 +51,7 @@ const ProjectCard = ({
             return (
               <span
                 key={tech}
-                className="text-xs px-3 py-1 rounded-full bg-violet-600/80 text-white font-medium"
+                className="text-xs px-3 py-1 rounded-full bg-blue-600/80 text-white font-medium"
               >
                 {tech}
               </span>
@@ -61,7 +61,11 @@ const ProjectCard = ({
         {/* buttons */}
         <div className="flex gap-3" onClick={(e) => e.stopPropagation()}>
           {liveUrl && (
-            <Button asChild size={"sm"} className="flex-1 py-4 rounded-lg">
+            <Button
+              asChild
+              size={"sm"}
+              className="flex-1 py-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-500 dark:hover:bg-blue-600 dark:text-white"
+            >
               <a href={liveUrl} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="w-4 h-4 mr-2" />
                 Live Demo
@@ -73,7 +77,11 @@ const ProjectCard = ({
               asChild
               size={"sm"}
               variant={liveUrl ? "outline" : "default"}
-              className="flex-1 py-4 rounded-lg"
+              className={`flex-1 py-4 rounded-lg ${
+                liveUrl
+                  ? "border-blue-200 text-blue-950 hover:bg-blue-50 dark:border-blue-800 dark:text-white dark:hover:bg-blue-950/60"
+                  : "bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-500 dark:hover:bg-blue-600 dark:text-white"
+              }`}
             >
               <a href={githubUrl} target="_blank" rel="noopener noreferrer">
                 <FaGithub className="w-4 h-4 mr-2" />

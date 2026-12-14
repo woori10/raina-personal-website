@@ -12,7 +12,7 @@ const Project = () => {
   );
   return (
     <section id="project">
-      <div className="py-28 px-4 md:px-16 bg-linear-to-t from-violet-50 via-violet-100 to-violet-200 dark:bg-linear-to-t dark:from-slate-950 dark:via-violet-950 dark:to-slate-900">
+      <div className="py-28 px-4 md:px-16 bg-linear-to-t from-blue-50 via-blue-100 to-blue-200 dark:bg-linear-to-t dark:from-slate-950 dark:via-blue-950 dark:to-slate-900">
         <SectionHeading
           title_1="Featured"
           title_2="Project"
