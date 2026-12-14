@@ -73,6 +73,7 @@ export type ExperienceItem = {
   organization: string;
   period: string;
   description: string;
+  list?: string[];
   technologies?: string[];
   images?: string[];
 };
@@ -85,6 +86,11 @@ export const workExperiences: ExperienceItem[] = [
     period: "July - Desember 2026",
     description:
       "Developing and maintaining public service web applications (Layanan Agroklimat), implementing responsive frontend user interfaces using Next.js and Tailwind CSS, and handling backend integration and database services.",
+    list: [
+      "Built a 5-role public service portal for 9 services using Next.js, NestJS, Prisma, and MySQL.",
+      "Implemented ticket workflows, JWT auth, equipment stock checks, Cloudinary uploads, and email alerts.",
+      "Executed cross-browser QA, security hardening, and k6 load testing (200 users, 0% error rate).",
+    ],
     images: ["/experiences/"],
   },
   {
@@ -94,6 +100,11 @@ export const workExperiences: ExperienceItem[] = [
     period: "January 2026 - Present",
     description:
       "Assisted students in the Information Systems Project Management course by guiding project planning, documentation, and teamwork collaboration during practical sessions.",
+    list: [
+      "Assisted lecturers in delivering IT Project Management for 6 months and Software Engineering practical sessions for 6 months.",
+      "Guided 60 students in operating Microsoft Project and mentored teams in preparing SRS, SDD, and STD documents.",
+      "Supported assignment reviews, course coordination, and academic administration across both courses.",
+    ],
     images: ["/experiences/"],
   },
 ];

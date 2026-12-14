@@ -1,13 +1,14 @@
 "use client";
 
 import SectionHeading from "@/components/Helper/SectionHeading";
-import ExperienceModal from "@/components/Home/Experience/ExperienceModal";
-import { workExperiences } from "@/data";
+import WorkModal from "@/components/Home/WorkExperience/WorkModal";
+import { ExperienceItem, workExperiences } from "@/data";
 import { Briefcase } from "lucide-react";
 import { useState } from "react";
 
 const WorkExperience = () => {
-  const [selectedExperience, setSelectedExperience] = useState<any>(null);
+  const [selectedExperience, setSelectedExperience] =
+    useState<ExperienceItem | null>(null);
   const [currentImage, setCurrentImage] = useState(0);
 
   return (
@@ -72,7 +73,7 @@ const WorkExperience = () => {
           })}
 
           {/* MODAL */}
-          <ExperienceModal
+          <WorkModal
             experience={selectedExperience}
             currentImage={currentImage}
             setCurrentImage={setCurrentImage}
