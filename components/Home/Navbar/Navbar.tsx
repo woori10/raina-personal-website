@@ -28,7 +28,7 @@ const Navbar = () => {
   return (
     <div
       className={`
-      fixed top-6 left-1/2 -translate-x-1/2
+      fixed top-4 sm:top-6 left-1/2 -translate-x-1/2
       w-[92%] lg:w-[85%]
       z-50
       rounded-[2rem]
@@ -36,17 +36,16 @@ const Navbar = () => {
       transition-all duration-300
       overflow-hidden
 
-      ${
-        navBg
+      ${navBg
           ? "bg-white/80 dark:bg-zinc-950/80 shadow-xl backdrop-blur-md"
           : "bg-white/40 dark:bg-zinc-950/40 backdrop-blur-md"
-      }
+        }
 
-      ${showNav ? "max-lg:h-[420px]" : "h-[10vh]"}
+      ${showNav ? "max-lg:h-[420px]" : "h-16 lg:h-[72px]"}
       `}
     >
       {/* TOP NAV */}
-      <div className="flex items-center justify-between h-[10vh] px-6">
+      <div className="flex items-center justify-between h-16 lg:h-[72px] px-4 sm:px-6">
         {/* LEFT - Identity */}
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-3">
@@ -121,11 +120,10 @@ const Navbar = () => {
         gap-8
         transition-all duration-300
 
-        ${
-          showNav
+        ${showNav
             ? "opacity-100 translate-y-0"
             : "opacity-0 -translate-y-10 pointer-events-none"
-        }
+          }
         `}
       >
         {NavLinks.map((link, index) => (
